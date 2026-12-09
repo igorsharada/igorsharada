@@ -37,7 +37,7 @@
   </script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700;9..144,900&family=Instrument+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Gloock&family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
   <style>
     * { margin: 0; padding: 0; box-sizing: border-box; }
 
@@ -48,11 +48,11 @@
       --bg-verde: #12291C;
       --text: #F5F0EB;
       --text-muted: #8A857D;
-      --accent: #2ECC71;
-      --accent-glow: rgba(46, 204, 113, 0.12);
-      --heading: 'Fraunces', serif;
+      --accent: #4CAF7A;
+      --accent-glow: rgba(76, 175, 122, 0.08);
+      --heading: 'Gloock', Georgia, serif;
       --body: 'Instrument Sans', sans-serif;
-      --mono: 'IBM Plex Mono', monospace;
+      --mono: 'Instrument Sans', sans-serif; /* sem mono desde 09/12/2026: lia como site de IA */
     }
 
     html { scroll-behavior: smooth; }
@@ -862,6 +862,24 @@
     @media (min-width: 769px) {
       .case-grid { grid-template-columns: 1fr 1fr; }
     }
+    /* ── TIPOGRAFIA EDITORIAL (09/12/2026): Gloock nos títulos, sem mono, verde só como detalhe, cantos retos ── */
+    .hero h1, .section-title { font-weight: 400; letter-spacing: -.5px; line-height: 1.1; }
+    .hero h1 .outline { font-style: normal; font-weight: inherit; color: var(--text); }
+    .hero h1 .highlight { color: var(--text); }
+    .hero h1 .highlight::after { display: none; }
+    .case-name { font-weight: 400; letter-spacing: 0; }
+    .nav-name { font-weight: 400; letter-spacing: 3px; }
+    .hero-label, .section-label, .case-badge, .nav-cta, .hero-img-tag { font-family: var(--body); font-weight: 600; letter-spacing: .2em; }
+    .case-badge { border: none; padding: 0 0 4px; border-bottom: 1px solid var(--accent); }
+    .stat-number { font-family: var(--heading); font-weight: 400; font-size: 46px; letter-spacing: 0; }
+    .stat-number, .stat-number.done { color: var(--text); }
+    .stat-label, .case-period, .compare-stat-row { font-family: var(--body); letter-spacing: 0; font-size: 13px; }
+    .plus { font-family: var(--body); font-weight: 300; font-size: .8em; margin: 0 .04em; }
+    .rec-dot::before { display: none; }
+    .section-title, .cta-title, .quote-text, .compare-name, .service-name, .footer-name { font-weight: 400; letter-spacing: -.3px; }
+    .nav-name, .footer-name { letter-spacing: 3px; }
+    *, *::before, *::after { border-radius: 0 !important; }
+    .hero-cta { background: var(--text) !important; color: var(--bg) !important; }
   </style>
 </head>
 <body>
@@ -885,9 +903,8 @@
           <span class="line"><span class="line-inner"><span class="outline">melhor</span> do que</span></span>
           <span class="line"><span class="line-inner">parece na <span class="highlight">internet.</span></span></span>
         </h1>
-        <div class="hero-status rec-dot">AGENDA ABERTA — RESPONDENDO HOJE</div>
         <p class="hero-sub">Pra restaurantes, clínicas, hotéis e negócios premium que merecem aparecer do jeito certo, pro público certo. Estratégia, foto, vídeo, conteúdo, anúncios e sites.</p>
-        <p class="hero-cred"><b>6 anos no Studio Sergio Coimbra</b>, referência em fotografia de gastronomia.</p>
+        <p class="hero-cred"><b>6 anos no Studio Sergio Coimbra</b>, na pós-produção das fotos de chefs como Alex Atala e Rodrigo Oliveira, do Mocotó.</p>
         <a href="#contato" class="hero-cta">Quero conversar →</a>
       </div>
       <div class="hero-img-wrap parallax-wrap photo-grain" style="height:100%;">
@@ -907,7 +924,7 @@
           <div class="case-badge">Gráfica Premium</div>
           <div class="case-period">4 meses</div>
         </div>
-        <div class="case-name">P+E Digital</div>
+        <div class="case-name">P<span class="plus">+</span>E Digital</div>
         <div class="case-desc">A gráfica mais premiada do Brasil tinha produto de outro nível, mas comunicação abaixo do que merecia. Assumi a operação completa.</div>
         <div class="case-stats">
           <div>
@@ -930,7 +947,7 @@
           <div class="case-badge">Chef Artesanal</div>
           <div class="case-period">nov/25 a set/26</div>
         </div>
-        <div class="case-name">Nilson Diniz + Filone</div>
+        <div class="case-name">Nilson Diniz <span class="plus">+</span> Filone</div>
         <div class="case-desc">Vice-campeão mundial de panettone. O talento já existia. Faltava o mundo ver. A estratégia foi falar dos produtos, mostrar o processo e abrir espaço pras aulas e mentorias, em dois perfis. Depois, anúncio levando isso mais longe.</div>
         <div class="case-stats">
           <div>
@@ -1033,7 +1050,7 @@
     <div class="parallax-content" style="height:100%;display:flex;align-items:center;justify-content:center;">
       <div style="text-align:center;">
         <div class="reveal" style="font-family:var(--heading);font-size:clamp(20px,3vw,32px);font-weight:800;letter-spacing:-1px;color:var(--text);">O que aparece nas redes hoje</div>
-        <div class="reveal reveal-delay-1" style="font-family:var(--heading);font-size:clamp(20px,3vw,32px);font-weight:800;letter-spacing:-1px;color:var(--accent);">não mostra nem metade do que você entrega.</div>
+        <div class="reveal reveal-delay-1" style="font-family:var(--heading);font-size:clamp(20px,3vw,32px);font-weight:400;letter-spacing:0;color:var(--text);">não mostra nem metade do que você entrega.</div>
       </div>
     </div>
   </div>
@@ -1101,7 +1118,7 @@
   <!-- ESTEIRA -->
   <section class="subsection" style="max-width:1100px; margin:0 auto;">
     <div class="section-label reveal">Como trabalhar comigo</div>
-    <div class="section-title reveal">Três formas, um objetivo:<br><span style="color:var(--accent);">sua marca vendendo mais.</span></div>
+    <div class="section-title reveal">Três formas, um objetivo:<br>sua marca vendendo mais.</div>
 
     <style>
       .esteira-carousel {
@@ -1197,7 +1214,7 @@
   <!-- NICHOS -->
   <section class="subsection" style="max-width:1100px; margin:0 auto;">
     <div class="section-label reveal">Pra quem é</div>
-    <div class="section-title reveal">Mesmo sistema, adaptado<br>pro <span style="color:var(--accent)">seu mercado.</span></div>
+    <div class="section-title reveal">Mesmo sistema, adaptado<br>pro seu mercado.</div>
 
     <div class="esteira-carousel" style="margin-top:48px;">
 
@@ -1254,21 +1271,21 @@
   <!-- QUOTE -->
   <section class="quote-section" style="position:relative;">
     <div class="quote-text reveal">
-      Quem já é seu cliente sabe o quanto você é bom. O problema é que quem ainda não te conhece <span class="accent">não tem como saber.</span>
+      Quem já é seu cliente sabe o quanto você é bom. O problema é que quem ainda não te conhece não tem como saber.
     </div>
     <p class="quote-sub reveal reveal-delay-1">O que aparece nas suas redes hoje não mostra nem metade do que você entrega. Eu cuido disso pra você. Não como mais um fornecedor. Como parceiro que faz sua marca aparecer do tamanho que ela é.</p>
   </section>
 
   <!-- CTA -->
   <section class="cta-section" id="contato">
-    <div class="cta-title reveal">Quer ver o que eu<br>faria com a <span style="color:var(--accent)">sua marca?</span></div>
+    <div class="cta-title reveal">Quer ver o que eu<br>faria com a sua marca?</div>
     <p class="cta-sub reveal reveal-delay-1">Sem compromisso, sem formulário. Me manda uma mensagem.</p>
     <a href="https://wa.me/5511947933300?text=Oi%20Igor%2C%20vi%20seu%20trabalho%20e%20quero%20conversar" class="cta-whatsapp reveal reveal-delay-2">Chamar no WhatsApp</a>
   </section>
 
   <!-- FOOTER -->
   <footer>
-    <div style="font-family:var(--heading);font-size:clamp(18px,3vw,28px);font-weight:700;letter-spacing:-0.5px;margin-bottom:24px;color:var(--text-muted);">Sua marca merece ser vista do tamanho que ela é.</div>
+    <div style="font-family:var(--heading);font-size:clamp(18px,3vw,28px);font-weight:400;letter-spacing:0;margin-bottom:24px;color:var(--text-muted);">Sua marca merece ser vista do tamanho que ela é.</div>
     <div class="footer-name">Igor S Harada</div>
     <div class="footer-links">
       <a href="https://instagram.com/IgorSHarada">@IgorSHarada</a> · <a href="https://wa.me/5511947933300">WhatsApp</a>
@@ -1366,8 +1383,7 @@
         const animate = (now) => {
           const progress = Math.min((now - start) / duration, 1);
           const eased = 1 - Math.pow(1 - progress, 3);
-          counter.textContent = prefix + Math.floor(target * eased) + suffix;
-          counter.style.color = lerpColor(eased);
+          counter.innerHTML = prefix + Math.floor(target * eased) + suffix.replace('+', '<span class="plus">+</span>');
           if (progress < 1) {
             requestAnimationFrame(animate);
           } else {
