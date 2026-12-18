@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fale comigo · Igor S Harada</title>
+<meta name="description" content="Vídeo, foto, redes e anúncio pra restaurantes e marcas de Atibaia e região. Conte da sua casa e fale direto comigo no WhatsApp.">
+<link rel="icon" href="/favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gloock&family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0D0C0A;--card:#17140F;--hover:#1F1B15;--texto:#F5F0EB;--cinza:#8A857D;--verde:#4CAF7A;--linha:#2A251E;--h:'Gloock',Georgia,serif;--b:'Instrument Sans',system-ui,sans-serif}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--texto);font:16px/1.55 var(--b);-webkit-font-smoothing:antialiased}
+.wrap{max-width:560px;margin:0 auto;padding:34px 20px 60px}
+.marca{font:400 20px var(--h)}
+.marca a{color:inherit;text-decoration:none}
+.marca small{display:block;font:500 11px var(--b);letter-spacing:2px;text-transform:uppercase;color:var(--cinza)}
+.filete{width:56px;height:4px;background:var(--verde);border-radius:3px;margin:34px 0 16px}
+h1{font:400 34px/1.12 var(--h)}
+h1 em{font-style:normal;color:var(--verde)}
+.intro{color:var(--cinza);margin:12px 0 24px}
+form{background:var(--card);border:1px solid var(--linha);border-radius:18px;padding:20px}
+label{display:block;font-size:13px;font-weight:600;margin-bottom:14px}
+label span{font-weight:400;color:var(--cinza)}
+input,select{display:block;width:100%;margin-top:5px;padding:12px;border:1px solid var(--linha);border-radius:12px;background:var(--bg);color:var(--texto);font:inherit;font-weight:400}
+input::placeholder{color:#5c574f}
+input:focus,select:focus{outline:none;border-color:var(--verde)}
+.duas{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.opcoes{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+.opcoes input{display:none}
+.opcoes label{margin:0;border:1px solid var(--linha);border-radius:999px;padding:8px 13px;font-weight:500;cursor:pointer;background:var(--bg)}
+.opcoes label:hover{background:var(--hover)}
+.opcoes input:checked+label{background:var(--verde);color:var(--bg);border-color:var(--verde)}
+button{width:100%;margin-top:6px;border:0;border-radius:999px;background:var(--verde);color:var(--bg);font:700 16px var(--b);padding:15px;cursor:pointer}
+.priv{font-size:12.5px;color:var(--cinza);margin-top:10px;text-align:center}
+.prova{display:flex;gap:16px;margin:26px 0 0;flex-wrap:wrap}
+.prova div{font-size:13.5px;color:var(--cinza)}
+.prova b{display:block;font:400 24px var(--h);color:var(--texto)}
+.obrigado{display:none;background:var(--card);border:1px solid var(--verde);border-radius:18px;padding:26px 22px}
+.obrigado h2{font:400 28px var(--h);margin:6px 0 8px}
+.obrigado .t{font:700 12px var(--b);letter-spacing:2px;text-transform:uppercase;color:var(--verde)}
+.obrigado ol{margin:14px 0 0 18px}
+.obrigado li{margin:6px 0}
+.obrigado a{color:var(--verde);font-weight:700}
+@media (max-width:420px){.duas{grid-template-columns:1fr}h1{font-size:29px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="marca"><a href="/">Igor S Harada</a><small>Direção criativa · foto · vídeo · anúncio</small></div>
+  <div class="filete"></div>
+  <h1>Conta da sua casa. <em>Eu respondo pessoalmente.</em></h1>
+  <p class="intro">Faço vídeo, foto, redes e anúncio pra restaurantes e marcas de Atibaia e região. Preencha em 30 segundos e a conversa abre no meu WhatsApp.</p>
+
+  <form id="f" novalidate>
+    <div class="duas">
+      <label>Seu nome<input name="nome" required autocomplete="given-name"></label>
+      <label>Nome da casa<input name="casa" required autocomplete="organization"></label>
+    </div>
+    <div class="duas">
+      <label>Tipo de casa<input name="tipo" placeholder="japonês, pizzaria, café…"></label>
+      <label>Cidade<input name="cidade" required value=""></label>
+    </div>
+    <label>Você é
+      <div class="opcoes" id="cargo">
+        <input type="radio" name="cargo" id="c1" value="dono(a)"><label for="c1">Dono(a)</label>
+        <input type="radio" name="cargo" id="c2" value="sócio(a)"><label for="c2">Sócio(a)</label>
+        <input type="radio" name="cargo" id="c3" value="gerente"><label for="c3">Gerente</label>
+        <input type="radio" name="cargo" id="c4" value="marketing"><label for="c4">Cuido do marketing</label>
+      </div>
+    </label>
+    <label>O que você procura
+      <div class="opcoes">
+        <input type="radio" name="quer" id="q1" value="vídeo e foto"><label for="q1">Vídeo e foto</label>
+        <input type="radio" name="quer" id="q2" value="cuidar do Instagram"><label for="q2">Cuidar do Instagram</label>
+        <input type="radio" name="quer" id="q3" value="anúncio"><label for="q3">Anúncio</label>
+        <input type="radio" name="quer" id="q4" value="tudo junto"><label for="q4">Tudo junto</label>
+      </div>
+    </label>
+    <label>Instagram da casa <span>(opcional)</span><input name="insta" placeholder="@"></label>
+    <label>Faturamento por mês <span>(opcional, me ajuda a indicar o plano certo)</span>
+      <select name="fat"><option value="">Prefiro não dizer</option><option>até 50 mil</option><option>50 a 135 mil</option><option>135 a 300 mil</option><option>acima de 300 mil</option></select>
+    </label>
+    <button type="submit">Abrir conversa no WhatsApp</button>
+    <p class="priv">Nada é salvo nesta página: as respostas vão só na mensagem que você manda.</p>
+  </form>
+
+  <section class="obrigado" id="ok">
+    <span class="t">Pronto</span>
+    <h2>Sua mensagem abriu no WhatsApp.</h2>
+    <p>É só tocar em enviar por lá. Se não abriu, <a id="denovo" href="#">toque aqui</a>.</p>
+    <ol>
+      <li>Eu respondo pessoalmente, sem robô no meio.</li>
+      <li>Marcamos 20 minutos, de preferência com a casa fechada.</li>
+      <li>Levo uma ideia pronta pra sua casa. Sem compromisso.</li>
+    </ol>
+  </section>
+
+  <div class="prova">
+    <div><b>1,6 milhão</b>de visualizações com o Nilson Diniz</div>
+    <div><b>770 mil</b>vindas de anúncio</div>
+  </div>
+</div>
+<script>
+const WHATS = "5511947933300";
+const q = new URLSearchParams(location.search);
+const ref = ["utm_source","utm_medium","utm_campaign"].map(k => (q.get(k)||"").replace(/[^\w\-]/g,"")).filter(Boolean).join("/") || "site/direto/geral";
+const f = document.getElementById("f");
+let link = "";
+f.addEventListener("submit", e => {
+  e.preventDefault();
+  const d = Object.fromEntries(new FormData(f));
+  const faltam = ["nome","casa","cidade"].filter(k => !d[k] || !d[k].trim());
+  f.querySelectorAll("input").forEach(i => i.style.borderColor = faltam.includes(i.name) ? "#C0392B" : "");
+  if (faltam.length) { f.querySelector(`[name="${faltam[0]}"]`).focus(); return; }
+  const l = [`Oi Igor! Sou ${d.nome.trim()}, do ${d.casa.trim()}, em ${d.cidade.trim()}.`];
+  if (d.tipo) l.push(`Tipo: ${d.tipo.trim()}`);
+  if (d.cargo) l.push(`Cargo: ${d.cargo}`);
+  if (d.quer) l.push(`Procuro: ${d.quer}`);
+  if (d.insta) l.push(`Instagram: ${d.insta.trim()}`);
+  if (d.fat) l.push(`Faturamento: ${d.fat}`);
+  l.push(`(ref ${ref})`);
+  link = `https://wa.me/${WHATS}?text=${encodeURIComponent(l.join("\n"))}`;
+  window.open(link, "_blank");
+  f.style.display = "none"; document.getElementById("ok").style.display = "block";
+});
+document.getElementById("denovo").addEventListener("click", e => { e.preventDefault(); if (link) location.href = link; });
+</script>
+</body>
+</html>
