@@ -846,7 +846,8 @@
       .hero { min-height: auto; padding: 140px 20px 80px; }
       .hero-grid { grid-template-columns: 1fr; gap: 40px; }
       .hero h1 { font-size: clamp(34px, 9vw, 48px); }
-      .hero-img-wrap img { height: 400px; }
+      .hero-img-wrap { height: 400px !important; }
+      .hero-img-wrap img { height: 130%; }
       section { padding: 100px 20px; }
       .case-card { padding: 36px 28px; }
       .case-stats { gap: 16px; }
@@ -978,7 +979,8 @@
   </section>
 
   <!-- COMPARE (antes/depois) -->
-  <section class="compare">
+  <!-- escondido até ter os prints atuais: tirar o style pra voltar -->
+  <section class="compare" style="display:none">
     <div class="section-label reveal" style="text-align:center;">O feed, antes e depois</div>
     <div class="section-title reveal" style="text-align:center;">O que muda quando a marca<br>aparece do tamanho que ela é.</div>
 
@@ -1269,7 +1271,7 @@
       document.querySelectorAll('.parallax-img').forEach(img => {
         const rect = img.closest('.parallax-wrap').getBoundingClientRect();
         const speed = parseFloat(img.dataset.speed) || 0.2;
-        const folga = img.closest('.hero') ? Infinity : Math.max(0, (img.offsetHeight - rect.height) / 2); // não deixa faixa vazia
+        const folga = img.closest('.hero') && innerWidth > 768 ? Infinity : Math.max(0, (img.offsetHeight - rect.height) / 2); // não deixa faixa vazia
         const yPos = Math.max(-folga, Math.min(folga, -(rect.top * speed)));
         img.style.transform = 'translate3d(0,' + yPos + 'px, 0)';
       });
