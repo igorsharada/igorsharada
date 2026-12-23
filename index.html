@@ -629,7 +629,7 @@
 
     .service-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      grid-template-columns: repeat(3, minmax(0, 1fr));
       gap: 16px;
     }
 
@@ -880,6 +880,15 @@
     .nav-name, .footer-name { letter-spacing: 3px; }
     *, *::before, *::after { border-radius: 0 !important; }
     .hero-cta { background: var(--text) !important; color: var(--bg) !important; }
+    /* ── CARTÕES DE OFERTA ── */
+    .oferta { display: flex; flex-direction: column; text-decoration: none; color: inherit; }
+    .oferta-tag { font-size: 14px; font-weight: 600; color: var(--accent); margin-bottom: 10px; }
+    .oferta .service-name { font-size: 24px; margin-bottom: 10px; }
+    .oferta .service-desc { font-size: 15px; margin-bottom: 20px; }
+    .oferta-lista { list-style: none; border-top: 1px solid #2b2721; padding-top: 14px; margin-bottom: 20px; font-size: 15px; line-height: 1.45; }
+    .oferta-lista li { padding: 6px 0; }
+    .oferta-pe { margin-top: auto; font-size: 15px; font-weight: 600; color: var(--accent); }
+
   </style>
 </head>
 <body>
@@ -1062,34 +1071,34 @@
 
     <div class="service-grid">
       <div class="service-card reveal">
-        <div class="service-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#8A857D" stroke-width="2"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg></div>
-        <div class="service-name">Sistema de Vendas</div>
-        <div class="service-desc">WhatsApp automatizado, painel de pedidos, CRM de clientes e migração do iFood pro canal direto. Seu cliente compra de você, sem intermediário.</div>
+        <div class="service-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#8A857D" stroke-width="2"><circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></svg></div>
+        <div class="service-name">Direção criativa</div>
+        <div class="service-desc">Antes de gravar, decido com você o que mostrar, pra quem e por quê. Cada foto e cada vídeo tem um motivo pra existir.</div>
       </div>
       <div class="service-card reveal reveal-delay-1">
         <div class="service-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#8A857D" stroke-width="2"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg></div>
-        <div class="service-name">Foto & Vídeo</div>
-        <div class="service-desc">Vou até seu negócio e capto o produto, o bastidor e a atmosfera como realmente são. Equipamento profissional, sem filtro forçado.</div>
+        <div class="service-name">Foto e vídeo</div>
+        <div class="service-desc">Vou até o seu negócio e gravo o produto, o processo e o lugar como eles são. A edição também é minha.</div>
       </div>
       <div class="service-card reveal reveal-delay-2">
         <div class="service-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#8A857D" stroke-width="2"><polygon points="23 7 16 12 23 17 23 7"/><rect x="1" y="5" width="15" height="14" rx="2" ry="2"/></svg></div>
-        <div class="service-name">Conteúdo</div>
-        <div class="service-desc">Reels, carrosséis e stories que mostram o que seu negócio realmente faz. Não é postagem genérica. É o que faz as pessoas quererem ir até você.</div>
+        <div class="service-name">Gestão das redes</div>
+        <div class="service-desc">Reels, carrosséis e stories com calendário do mês. Você aprova antes, eu publico e acompanho.</div>
       </div>
       <div class="service-card reveal reveal-delay-3">
         <div class="service-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#8A857D" stroke-width="2"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg></div>
-        <div class="service-name">Anúncios Online</div>
-        <div class="service-desc">Coloco seu negócio na frente de quem realmente compra. Você sabe de onde veio cada cliente novo.</div>
+        <div class="service-name">Campanha de anúncio</div>
+        <div class="service-desc">Campanha no Instagram, no Facebook e no Google, com público escolhido e ajuste no caminho. Não é apertar o botão de impulsionar.</div>
       </div>
       <div class="service-card reveal reveal-delay-4">
-        <div class="service-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#8A857D" stroke-width="2"><circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></svg></div>
-        <div class="service-name">Estratégia</div>
-        <div class="service-desc">Planejo o que postar, quando postar e por quê. Cada conteúdo tem um objetivo claro. Nada é aleatório.</div>
-      </div>
-      <div class="service-card reveal reveal-delay-5">
         <div class="service-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#8A857D" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2" ry="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg></div>
         <div class="service-name">Sites</div>
-        <div class="service-desc">Páginas profissionais pro seu negócio. Quando alguém clica no seu link, precisa chegar num lugar que convence. Não no Instagram de novo.</div>
+        <div class="service-desc">Uma página que explica o que você faz e leva pro contato, pra quem clica no seu link não cair de novo no Instagram.</div>
+      </div>
+      <div class="service-card reveal reveal-delay-5">
+        <div class="service-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#8A857D" stroke-width="2"><path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg></div>
+        <div class="service-name">Perfil no Google</div>
+        <div class="service-desc">Fotos, horário, cardápio ou serviços em dia, pra quem procura perto encontrar você e confiar.</div>
       </div>
     </div>
   </section>
@@ -1118,7 +1127,7 @@
   <!-- ESTEIRA -->
   <section class="subsection" style="max-width:1100px; margin:0 auto;">
     <div class="section-label reveal">Como trabalhar comigo</div>
-    <div class="section-title reveal">Três formas, um objetivo:<br>sua marca vendendo mais.</div>
+    <div class="section-title reveal">Comece com uma sessão<br>ou deixe o mês comigo.</div>
 
     <style>
       .esteira-carousel {
@@ -1144,7 +1153,8 @@
         }
         .esteira-carousel::-webkit-scrollbar { display: none; }
         .esteira-carousel .esteira-card {
-          min-width: 85vw;
+          width: calc(100vw - 126px);
+          min-width: 0;
           flex-shrink: 0;
           scroll-snap-align: center;
         }
@@ -1153,45 +1163,23 @@
     </style>
 
     <div class="esteira-carousel">
-      <div class="service-card reveal esteira-card" style="border-top:2px solid var(--accent-glow);">
-        <div style="font-size:11px; font-weight:700; text-transform:uppercase; letter-spacing:1.5px; color:var(--text-muted); margin-bottom:16px;">Direção Criativa</div>
-        <div class="service-name" style="font-size:18px; margin-bottom:12px;">Marca e conteúdo</div>
-        <div class="service-desc" style="font-size:13px; margin-bottom:20px;">Foto, vídeo, estratégia, copy, ads e gerenciamento. Sua marca aparecendo do tamanho que ela é.</div>
-        <div style="border-top:1px solid #222; padding-top:16px; font-size:12px; color:var(--text-muted);">
-          <div style="padding:4px 0;">✓ Foto e vídeo profissional</div>
-          <div style="padding:4px 0;">✓ Estratégia e planejamento</div>
-          <div style="padding:4px 0;">✓ Copy e conteúdo</div>
-          <div style="padding:4px 0;">✓ Anúncios online</div>
-          <div style="padding:4px 0;">✓ Gerenciamento de redes</div>
-        </div>
-      </div>
-
-      <a href="como-funciona.html" class="service-card reveal reveal-delay-1 esteira-card" style="border-top:2px solid var(--accent-glow); text-decoration:none; color:inherit;">
-        <div style="font-size:11px; font-weight:700; text-transform:uppercase; letter-spacing:1.5px; color:var(--text-muted); margin-bottom:16px;">Sistema de Vendas</div>
-        <div class="service-name" style="font-size:18px; margin-bottom:12px;">Canal direto</div>
-        <div class="service-desc" style="font-size:13px; margin-bottom:20px;">WhatsApp automatizado, painel de pedidos, CRM, gestão de iFood e migração pro seu canal. Você só despacha.</div>
-        <div style="border-top:1px solid #222; padding-top:16px; font-size:12px; color:var(--text-muted);">
-          <div style="padding:4px 0;">✓ WhatsApp automatizado</div>
-          <div style="padding:4px 0;">✓ App + monitor de pedidos</div>
-          <div style="padding:4px 0;">✓ CRM de clientes</div>
-          <div style="padding:4px 0;">✓ Gestão de iFood</div>
-          <div style="padding:4px 0;">✓ Implantação + mensalidade ou comissão</div>
-        </div>
-        <div style="margin-top:20px; font-size:12px; font-weight:600; letter-spacing:1px; text-transform:uppercase; color:var(--accent);">Saiba mais →</div>
+      <a href="#contato" class="service-card reveal esteira-card oferta">
+        <div class="oferta-tag">Pra começar</div><div class="service-name">Sessão avulsa</div>
+        <div class="service-desc">Um dia marcado, foto e vídeo prontos pra usar. Sem mensalidade.</div>
+        <ul class="oferta-lista"><li>Roteiro pronto antes de gravar</li><li>Gravação no seu negócio</li><li>Vídeos curtos e fotos editadas</li><li>Arquivos no formato de postar</li></ul>
+        <div class="oferta-pe">Quero uma sessão →</div>
       </a>
-
-      <a href="como-funciona.html" class="service-card reveal reveal-delay-2 esteira-card" style="border-top:2px solid var(--accent); text-decoration:none; color:inherit;">
-        <div style="font-size:11px; font-weight:700; text-transform:uppercase; letter-spacing:1.5px; color:var(--accent); margin-bottom:16px;">Pacote completo</div>
-        <div class="service-name" style="font-size:18px; margin-bottom:12px;">Marca + Vendas</div>
-        <div class="service-desc" style="font-size:13px; margin-bottom:20px;">Tudo integrado numa operação só. Conteúdo que constrói marca e sistema que converte em venda.</div>
-        <div style="border-top:1px solid #222; padding-top:16px; font-size:12px; color:var(--text-muted);">
-          <div style="padding:4px 0;">✓ Tudo da Direção Criativa</div>
-          <div style="padding:4px 0;">✓ Tudo do Sistema de Vendas</div>
-          <div style="padding:4px 0;">✓ Estratégia unificada</div>
-          <div style="padding:4px 0;">✓ Um ponto de contato</div>
-          <div style="padding:4px 0;">✓ Condição especial</div>
-        </div>
-        <div style="margin-top:20px; font-size:12px; font-weight:600; letter-spacing:1px; text-transform:uppercase; color:var(--accent);">Saiba mais →</div>
+      <a href="#contato" class="service-card reveal reveal-delay-1 esteira-card oferta">
+        <div class="oferta-tag">Pra encher um dia</div><div class="service-name">Data especial</div>
+        <div class="service-desc">Dia das Mães, aniversário da casa, lançamento. Tudo pronto pra uma data só.</div>
+        <ul class="oferta-lista"><li>Página da data</li><li>Foto do prato ou do produto</li><li>Campanha de uns 10 dias</li><li>Confirmação pelo seu WhatsApp</li></ul>
+        <div class="oferta-pe">Tenho uma data →</div>
+      </a>
+      <a href="#contato" class="service-card reveal reveal-delay-2 esteira-card oferta">
+        <div class="oferta-tag">Pra crescer sempre</div><div class="service-name">Mensal</div>
+        <div class="service-desc">Cuido da presença da sua marca o mês inteiro, com um plano só.</div>
+        <ul class="oferta-lista"><li>Captação planejada todo mês</li><li>Calendário de reels, carrosséis e stories</li><li>Gestão das redes</li><li>Campanha de anúncio, no plano com anúncio</li></ul>
+        <div class="oferta-pe">Quero todo mês →</div>
       </a>
     </div>
 
@@ -1207,64 +1195,34 @@
     </div>
 
     <div class="reveal reveal-delay-3" style="text-align:center; margin-top:40px; padding:20px; background:var(--bg-card); font-size:13px; color:var(--text-muted);">
-      Valores sob consulta. Cada negócio tem seu tamanho e seu momento. A gente conversa, olha os números e monta o que faz sentido.
+      Me conta como está hoje e eu indico por onde começar, com o valor fechado antes de gravar.
     </div>
   </section>
 
   <!-- NICHOS -->
   <section class="subsection" style="max-width:1100px; margin:0 auto;">
     <div class="section-label reveal">Pra quem é</div>
-    <div class="section-title reveal">Mesmo sistema, adaptado<br>pro seu mercado.</div>
+    <div class="section-title reveal">Pra quem faz bem feito<br>e quer que isso apareça.</div>
 
-    <div class="esteira-carousel" style="margin-top:48px;">
-
-      <a href="canal-direto.html" class="service-card reveal esteira-card" style="position:relative; overflow:hidden; text-decoration:none; color:inherit;">
-        <div style="width:48px;height:48px;display:flex;align-items:center;justify-content:center;background:rgba(255,255,255,0.04);border-radius:6px;margin-bottom:16px;"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#8A857D" stroke-width="1.5"><path d="M18 8h1a4 4 0 0 1 0 8h-1"/><path d="M2 8h16v9a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V8z"/><line x1="6" y1="1" x2="6" y2="4"/><line x1="10" y1="1" x2="10" y2="4"/><line x1="14" y1="1" x2="14" y2="4"/></svg></div>
-        <div class="service-name" style="font-size:18px; margin-bottom:8px;">Gastronomia</div>
-        <div style="font-size:12px; color:var(--text-muted); margin-bottom:16px;">Padarias, restaurantes, confeitarias, hamburguerias, pizzarias</div>
-        <div style="border-top:1px solid #222; padding-top:16px; font-size:12px; color:var(--text-muted);">
-          <div style="padding:4px 0; color:var(--accent);">✓ Pedidos por WhatsApp</div>
-          <div style="padding:4px 0;">✓ Cardápio digital com on/off</div>
-          <div style="padding:4px 0;">✓ Migração iFood → canal direto</div>
-          <div style="padding:4px 0;">✓ Painel de pedidos (app + monitor)</div>
-          <div style="padding:4px 0;">✓ Promoção de aniversário e recompra</div>
-          <div style="padding:4px 0;">✓ QR Code no balcão e embalagem</div>
-        </div>
-        <div style="margin-top:16px; font-size:12px; font-weight:600; letter-spacing:1px; text-transform:uppercase; color:var(--accent);">Saiba mais →</div>
-      </a>
-
-      <div class="service-card reveal reveal-delay-1 esteira-card" style="position:relative; overflow:hidden;">
-        <div style="width:48px;height:48px;display:flex;align-items:center;justify-content:center;background:rgba(255,255,255,0.04);border-radius:6px;margin-bottom:16px;"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#8A857D" stroke-width="1.5"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg></div>
-        <div class="service-name" style="font-size:18px; margin-bottom:8px;">Saúde</div>
-        <div style="font-size:12px; color:var(--text-muted); margin-bottom:16px;">Clínicas, dentistas, médicos, estéticas, nutricionistas, psicólogos</div>
-        <div style="border-top:1px solid #222; padding-top:16px; font-size:12px; color:var(--text-muted);">
-          <div style="padding:4px 0; color:var(--accent);">✓ Agendamento por WhatsApp</div>
-          <div style="padding:4px 0;">✓ Painel de pacientes</div>
-          <div style="padding:4px 0;">✓ Migração Doctoralia → canal direto</div>
-          <div style="padding:4px 0;">✓ Lembretes automáticos de retorno</div>
-          <div style="padding:4px 0;">✓ CRM com histórico e aniversário</div>
-          <div style="padding:4px 0;">✓ Reativação de pacientes inativos</div>
-        </div>
+    <div class="esteira-carousel">
+      <div class="service-card reveal esteira-card oferta">
+        <div class="service-name">Gastronomia</div>
+        <div class="service-desc">Restaurantes, padarias, confeitarias e chefs</div>
+        <ul class="oferta-lista"><li>Prato em movimento, da montagem à mesa</li><li>Foto pro cardápio e pro iFood</li><li>Bastidor da cozinha e de quem faz</li><li>Campanha pra data especial</li></ul>
+        <div class="oferta-pe">Já fiz com Nilson Diniz e Filone</div>
       </div>
-
-      <div class="service-card reveal reveal-delay-2 esteira-card" style="position:relative; overflow:hidden;">
-        <div style="width:48px;height:48px;display:flex;align-items:center;justify-content:center;background:rgba(255,255,255,0.04);border-radius:6px;margin-bottom:16px;"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#8A857D" stroke-width="1.5"><rect x="1" y="4" width="22" height="16" rx="2" ry="2"/><line x1="1" y1="10" x2="23" y2="10"/></svg></div>
-        <div class="service-name" style="font-size:18px; margin-bottom:8px;">Serviços e Indústria</div>
-        <div style="font-size:12px; color:var(--text-muted); margin-bottom:16px;">Gráficas, hotéis, estúdios, lojas, prestadores de serviço</div>
-        <div style="border-top:1px solid #222; padding-top:16px; font-size:12px; color:var(--text-muted);">
-          <div style="padding:4px 0; color:var(--accent);">✓ Orçamento por WhatsApp</div>
-          <div style="padding:4px 0;">✓ Painel de projetos/pedidos</div>
-          <div style="padding:4px 0;">✓ CRM com follow-up automático</div>
-          <div style="padding:4px 0;">✓ Catálogo digital de produtos</div>
-          <div style="padding:4px 0;">✓ Funil de vendas rastreável</div>
-          <div style="padding:4px 0;">✓ Reativação de clientes inativos</div>
-        </div>
+      <div class="service-card reveal reveal-delay-1 esteira-card oferta">
+        <div class="service-name">Marcas artesanais e indústria</div>
+        <div class="service-desc">Gráficas, produtores, ateliês e fábricas</div>
+        <ul class="oferta-lista"><li>O processo e o acabamento de perto</li><li>Foto e vídeo de produto</li><li>A história de quem faz</li><li>Instagram e LinkedIn</li></ul>
+        <div class="oferta-pe">Já fiz com a P+E Digital</div>
       </div>
-
-    </div>
-
-    <div class="reveal reveal-delay-3" style="text-align:center; margin-top:40px; font-size:14px; color:var(--text-muted); max-width:600px; margin-left:auto; margin-right:auto; line-height:1.7;">
-      A lógica é a mesma pra todos: tirar o cliente do intermediário e trazer pro seu canal direto. Muda o que o robô faz (pedido, agendamento ou orçamento), mas a estrutura é a mesma.
+      <div class="service-card reveal reveal-delay-2 esteira-card oferta">
+        <div class="service-name">Beleza, saúde e comércio</div>
+        <div class="service-desc">Salões, barbearias, clínicas, lojas e hotéis</div>
+        <ul class="oferta-lista"><li>Vídeos curtos com roteiro pronto</li><li>Foto do espaço, da equipe e do trabalho</li><li>Gravação rápida, sem parar o atendimento</li><li>Campanha pra quem está perto</li></ul>
+        
+      </div>
     </div>
   </section>
 
@@ -1311,7 +1269,8 @@
       document.querySelectorAll('.parallax-img').forEach(img => {
         const rect = img.closest('.parallax-wrap').getBoundingClientRect();
         const speed = parseFloat(img.dataset.speed) || 0.2;
-        const yPos = -(rect.top * speed);
+        const folga = img.closest('.hero') ? Infinity : Math.max(0, (img.offsetHeight - rect.height) / 2); // não deixa faixa vazia
+        const yPos = Math.max(-folga, Math.min(folga, -(rect.top * speed)));
         img.style.transform = 'translate3d(0,' + yPos + 'px, 0)';
       });
 
