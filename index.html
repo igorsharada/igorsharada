@@ -880,6 +880,48 @@
     .nav-name, .footer-name { letter-spacing: 3px; }
     *, *::before, *::after { border-radius: 0 !important; }
     .hero-cta { background: var(--text) !important; color: var(--bg) !important; }
+    /* ── TOPO: CELULAR COM VÍDEOS + SERVIÇOS FLUTUANDO ── */
+    .topo { position: relative; justify-self: center; width: min(100%, 480px); padding: 0 80px; opacity: 0; animation: fadeIn 1s ease .4s forwards; }
+    .topo::before { content: ''; position: absolute; inset: 9% 0; background: var(--bg-verde); }
+    .topo-cel { position: relative; aspect-ratio: 9 / 18.5; padding: 9px; background: #1c1a17; border: 1px solid #3a362f; box-shadow: 0 40px 80px rgba(0,0,0,.55); }
+    .topo .topo-cel { border-radius: 44px !important; }
+    .topo .topo-tela { border-radius: 36px !important; }
+    .topo-tela { position: relative; width: 100%; height: 100%; overflow: hidden; background: #000; }
+    .topo-item { position: absolute; inset: 0; opacity: 0; transition: opacity .7s; }
+    .topo-item.on { opacity: 1; }
+    .topo-item video { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .topo-vaga { height: 100%; display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 8px; padding: 24px 24px 64px; text-align: center; }
+    .topo-vaga b { font: 400 30px/1.1 var(--heading); }
+    .topo-vaga span { font-size: 14px; line-height: 1.45; opacity: .85; }
+    .topo-barras { position: absolute; z-index: 2; top: 18px; left: 24px; right: 24px; display: flex; gap: 5px; }
+    .topo-barras i { flex: 1; height: 2px; background: rgba(255,255,255,.35); overflow: hidden; }
+    .topo-barras i::after { content: ''; display: block; height: 100%; width: 100%; background: #fff; transform: scaleX(0); transform-origin: left; }
+    .topo-barras i.foi::after { transform: none; }
+    .topo-barras i.on::after { animation: topoBarra 6s linear forwards; }
+    .topo.pausado .topo-barras i::after, .topo.pausado .topo-tag { animation-play-state: paused; }
+    @keyframes topoBarra { to { transform: none; } }
+    .topo-pausa { position: absolute; z-index: 2; right: 12px; bottom: 14px; width: 44px; height: 44px; border: 0; background: none; cursor: pointer; }
+    .topo-pausa::before { content: ''; display: block; width: 5px; height: 14px; margin: auto; border: solid #fff; border-width: 0 4px; }
+    .topo.pausado .topo-pausa::before { width: 0; height: 0; border-width: 8px 0 8px 13px; border-color: transparent transparent transparent #fff; }
+    .topo-pausa:focus-visible { outline: 2px solid #fff; outline-offset: -4px; }
+    .topo-tag { position: absolute; z-index: 3; padding: 11px 16px; background: var(--text); color: var(--bg); font-size: 15px; font-weight: 600; line-height: 1.2; white-space: nowrap; pointer-events: none; box-shadow: 0 14px 34px rgba(0,0,0,.45); animation: topoFlutua 6s ease-in-out infinite alternate; }
+    .topo-tag:nth-of-type(1) { top: 17%; left: 0; }
+    .topo-tag:nth-of-type(2) { top: 28%; right: 0; animation-delay: -2s; }
+    .topo-tag:nth-of-type(3) { top: 59%; left: 0; animation-delay: -4s; }
+    .topo-tag:nth-of-type(4) { top: 72%; right: 0; animation-delay: -1s; }
+    @keyframes topoFlutua { from { transform: translateY(-7px); } to { transform: translateY(7px); } }
+    @media (min-width: 769px) { .topo-cel { max-height: 78vh; margin: 0 auto; } }
+    @media (max-width: 1000px) {
+      .hero { min-height: auto; padding: 130px 40px 80px; }
+      .hero-grid { grid-template-columns: minmax(0, 1fr); gap: 48px; }
+    }
+    @media (max-width: 768px) {
+      .hero { padding: 110px 20px 70px; }
+      .hero-grid { gap: 40px; }
+      .topo { width: min(100%, 400px); padding: 0 56px; }
+      .topo-tag { font-size: 14px; padding: 10px 13px; }
+    }
+    @media (prefers-reduced-motion: reduce) { .topo-tag, .topo .topo-barras i.on::after { animation: none; } }
   </style>
 </head>
 <body>
@@ -907,8 +949,25 @@
         <p class="hero-cred"><b>6 anos no Studio Sergio Coimbra</b>, na pós-produção das fotos de chefs como Alex Atala e Rodrigo Oliveira, do Mocotó.</p>
         <a href="#contato" class="hero-cta">Quero conversar →</a>
       </div>
-      <div class="hero-img-wrap parallax-wrap photo-grain" style="height:100%;">
-        <img src="img/igor-hero.jpg" alt="Igor S Harada" class="parallax-img" data-speed="0.3">
+      <div class="topo">
+        <div class="topo-cel">
+          <div class="topo-tela">
+            <!-- vídeo 1: trocar a div topo-vaga por <video src="video/topo-1.mp4" poster="video/topo-1.jpg" muted playsinline preload="none"></video> -->
+            <div class="topo-item on"><div class="topo-vaga" style="background:#5b2f26"><b>Vídeo 1</b><span>Restaurante<br>6 segundos, em pé</span></div></div>
+            <!-- vídeo 2: trocar a div topo-vaga por <video src="video/topo-2.mp4" poster="video/topo-2.jpg" muted playsinline preload="none"></video> -->
+            <div class="topo-item"><div class="topo-vaga" style="background:#3b4a44"><b>Vídeo 2</b><span>Clínica ou estética<br>6 segundos, em pé</span></div></div>
+            <!-- vídeo 3: trocar a div topo-vaga por <video src="video/topo-3.mp4" poster="video/topo-3.jpg" muted playsinline preload="none"></video> -->
+            <div class="topo-item"><div class="topo-vaga" style="background:#6a4a1c"><b>Vídeo 3</b><span>Marca artesanal<br>6 segundos, em pé</span></div></div>
+            <!-- vídeo 4: trocar a div topo-vaga por <video src="video/topo-4.mp4" poster="video/topo-4.jpg" muted playsinline preload="none"></video> -->
+            <div class="topo-item"><div class="topo-vaga" style="background:#26343c"><b>Vídeo 4</b><span>Indústria ou serviço<br>6 segundos, em pé</span></div></div>
+          </div>
+          <div class="topo-barras" aria-hidden="true"><i class="on"></i><i></i><i></i><i></i></div>
+          <button class="topo-pausa" type="button" aria-label="Pausar vídeos"></button>
+        </div>
+        <span class="topo-tag">Direção criativa</span>
+        <span class="topo-tag">Foto e vídeo</span>
+        <span class="topo-tag">Gestão das redes</span>
+        <span class="topo-tag">Campanha de anúncio</span>
       </div>
     </div>
   </section>
@@ -1032,12 +1091,15 @@
   <section style="padding:60px 40px;max-width:1300px;margin:0 auto;">
     <div class="section-label reveal" style="text-align:center;">Bastidores</div>
     <div class="section-title reveal" style="text-align:center;margin-bottom:40px;">Do bastidor ao resultado.</div>
-    <div class="reveal photo-break-grid" style="display:grid;grid-template-columns:1fr 1fr;gap:16px;">
+    <div class="reveal photo-break-grid" style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;">
       <div class="parallax-wrap photo-grain" style="border-radius:8px;height:400px;">
         <img src="img/setup-studio.jpg" alt="Setup profissional" class="parallax-img" data-speed="0.12" style="filter:grayscale(20%);transition:filter 0.5s;" onmouseover="this.style.filter='grayscale(0%)'" onmouseout="this.style.filter='grayscale(20%)'">
       </div>
       <div class="parallax-wrap photo-grain" style="border-radius:8px;height:400px;">
         <img src="img/igor-kitchen.jpg" alt="Igor S Harada filmando na cozinha" class="parallax-img" data-speed="0.28" style="filter:grayscale(20%);transition:filter 0.5s;" onmouseover="this.style.filter='grayscale(0%)'" onmouseout="this.style.filter='grayscale(20%)'">
+      </div>
+      <div class="parallax-wrap photo-grain" style="border-radius:8px;height:400px;">
+        <img src="img/igor-hero.jpg" alt="Igor S Harada com a câmera na mão" class="parallax-img" data-speed="0.2" style="filter:grayscale(20%);transition:filter 0.5s;" onmouseover="this.style.filter='grayscale(0%)'" onmouseout="this.style.filter='grayscale(20%)'">
       </div>
     </div>
   </section>
@@ -1296,6 +1358,39 @@
 
   <!-- SCRIPTS -->
   <script>
+    // Topo: passa os vídeos no celular, 6 s cada
+    {
+      const topo = document.querySelector('.topo');
+      const itens = [...topo.querySelectorAll('.topo-item')];
+      const barras = [...topo.querySelectorAll('.topo-barras i')];
+      const botao = topo.querySelector('.topo-pausa');
+      let atual = 0, passou = 0;
+      const mostrar = (n) => {
+        atual = n; passou = 0;
+        itens.forEach((el, i) => {
+          el.classList.toggle('on', i === n);
+          const v = el.querySelector('video');
+          if (!v) return;
+          if (i === n) { v.currentTime = 0; if (!topo.classList.contains('pausado')) v.play().catch(() => {}); } else v.pause();
+        });
+        barras.forEach((b, i) => { b.className = i < n ? 'foi' : i === n ? 'on' : ''; });
+      };
+      const pausar = (sim) => {
+        topo.classList.toggle('pausado', sim);
+        botao.setAttribute('aria-label', sim ? 'Tocar vídeos' : 'Pausar vídeos');
+        const v = itens[atual].querySelector('video');
+        if (v) sim ? v.pause() : v.play().catch(() => {});
+      };
+      botao.addEventListener('click', () => pausar(!topo.classList.contains('pausado')));
+      setInterval(() => {
+        if (topo.classList.contains('pausado') || document.hidden) return;
+        passou += 100;
+        if (passou >= 6000) mostrar((atual + 1) % itens.length);
+      }, 100);
+      mostrar(0);
+      if (matchMedia('(prefers-reduced-motion: reduce)').matches) pausar(true);
+    }
+
     // Scroll progress
     const progressBar = document.querySelector('.scroll-progress');
 
@@ -1311,7 +1406,8 @@
       document.querySelectorAll('.parallax-img').forEach(img => {
         const rect = img.closest('.parallax-wrap').getBoundingClientRect();
         const speed = parseFloat(img.dataset.speed) || 0.2;
-        const yPos = -(rect.top * speed);
+        const folga = Math.max(0, (img.offsetHeight - rect.height) / 2); // não deixa faixa vazia
+        const yPos = Math.max(-folga, Math.min(folga, -(rect.top * speed)));
         img.style.transform = 'translate3d(0,' + yPos + 'px, 0)';
       });
 
