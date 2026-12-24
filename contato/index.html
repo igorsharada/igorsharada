@@ -46,6 +46,7 @@ button{width:100%;margin-top:6px;border:0;border-radius:999px;background:var(--v
 .obrigado a{color:var(--verde);font-weight:700}
 @media (max-width:420px){.duas{grid-template-columns:1fr}h1{font-size:29px}}
 </style>
+<script src="/medidor.js" defer></script>
 </head>
 <body>
 <div class="wrap">
@@ -123,6 +124,7 @@ f.addEventListener("submit", e => {
   if (d.fat) l.push(`Faturamento: ${d.fat}`);
   l.push(`(ref ${ref})`);
   link = `https://wa.me/${WHATS}?text=${encodeURIComponent(l.join("\n"))}`;
+  window.medir?.("whatsapp-formulario");
   window.open(link, "_blank");
   f.style.display = "none"; document.getElementById("ok").style.display = "block";
 });
