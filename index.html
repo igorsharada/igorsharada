@@ -846,7 +846,8 @@
       .hero { min-height: auto; padding: 140px 20px 80px; }
       .hero-grid { grid-template-columns: 1fr; gap: 40px; }
       .hero h1 { font-size: clamp(34px, 9vw, 48px); }
-      .hero-img-wrap img { height: 400px; }
+      .hero-img-wrap { height: 400px !important; }
+      .hero-img-wrap img { height: 130%; }
       section { padding: 100px 20px; }
       .case-card { padding: 36px 28px; }
       .case-stats { gap: 16px; }
@@ -905,11 +906,10 @@
     .topo-vaga span { font-size: 14px; line-height: 1.45; opacity: .85; }
     .topo-barras { position: absolute; z-index: 2; top: 18px; left: 24px; right: 24px; display: flex; gap: 5px; }
     .topo-barras i { flex: 1; height: 2px; background: rgba(255,255,255,.35); overflow: hidden; }
-    .topo-barras i::after { content: ''; display: block; height: 100%; width: 100%; background: #fff; transform: scaleX(0); transform-origin: left; }
+    .topo-barras i::after { content: ''; display: block; height: 100%; width: 100%; background: #fff; transform: scaleX(var(--p, 0)); transform-origin: left; }
     .topo-barras i.foi::after { transform: none; }
-    .topo-barras i.on::after { animation: topoBarra 6s linear forwards; }
-    .topo.pausado .topo-barras i::after, .topo.pausado .topo-tag { animation-play-state: paused; }
-    @keyframes topoBarra { to { transform: none; } }
+    .topo-barras i.on::after { transition: transform .1s linear; }
+    .topo.pausado .topo-tag { animation-play-state: paused; }
     .topo-pausa { position: absolute; z-index: 2; right: 12px; bottom: 14px; width: 44px; height: 44px; border: 0; background: none; cursor: pointer; }
     .topo-pausa::before { content: ''; display: block; width: 5px; height: 14px; margin: auto; border: solid #fff; border-width: 0 4px; }
     .topo.pausado .topo-pausa::before { width: 0; height: 0; border-width: 8px 0 8px 13px; border-color: transparent transparent transparent #fff; }
@@ -932,7 +932,7 @@
       .topo { width: min(100%, 400px); padding: 0 56px; }
       .topo-tag { font-size: 14px; padding: 10px 13px; }
     }
-    @media (prefers-reduced-motion: reduce) { .topo-tag, .topo .topo-barras i.on::after { animation: none; } }
+    @media (prefers-reduced-motion: reduce) { .topo-tag { animation: none; } }
   </style>
 </head>
 <body>
@@ -964,14 +964,11 @@
       <div class="topo">
         <div class="topo-cel">
           <div class="topo-tela">
-            <!-- vídeo 1: trocar a div topo-vaga por <video src="video/topo-1.mp4" poster="video/topo-1.jpg" muted playsinline preload="none"></video> -->
-            <div class="topo-item on" data-etiqueta="1"><div class="topo-vaga" style="background:#5b2f26"><b>Vídeo 1</b><span>Restaurante<br>6 segundos, em pé</span></div></div>
-            <!-- vídeo 2: trocar a div topo-vaga por <video src="video/topo-2.mp4" poster="video/topo-2.jpg" muted playsinline preload="none"></video> -->
-            <div class="topo-item" data-etiqueta="2"><div class="topo-vaga" style="background:#3b4a44"><b>Vídeo 2</b><span>Gráfica premium<br>6 segundos, em pé</span></div></div>
-            <!-- vídeo 3: trocar a div topo-vaga por <video src="video/topo-3.mp4" poster="video/topo-3.jpg" muted playsinline preload="none"></video> -->
-            <div class="topo-item" data-etiqueta="0"><div class="topo-vaga" style="background:#6a4a1c"><b>Vídeo 3</b><span>Padaria artesanal<br>6 segundos, em pé</span></div></div>
-            <!-- vídeo 4: trocar a div topo-vaga por <video src="video/topo-4.mp4" poster="video/topo-4.jpg" muted playsinline preload="none"></video> -->
-            <div class="topo-item" data-etiqueta="3"><div class="topo-vaga" style="background:#26343c"><b>Vídeo 4</b><span>Chef<br>6 segundos, em pé</span></div></div>
+            <div class="topo-item on" data-etiqueta="0"><video src="video/topo-3.mp4" poster="video/topo-3.jpg" aria-label="Pão italiano sendo amassado, cortado e voltando à forma" muted playsinline preload="none"></video></div>
+            <div class="topo-item" data-etiqueta="2"><video src="video/topo-2.mp4" poster="video/topo-2.jpg" aria-label="Impressos premium em detalhe" muted playsinline preload="none"></video></div>
+            <div class="topo-item" data-etiqueta="3"><video src="video/topo-4.mp4" poster="video/topo-4.jpg" aria-label="Colomba artesanal sendo preparada e finalizada" muted playsinline preload="none"></video></div>
+            <div class="topo-item" data-etiqueta="1"><video src="video/topo-5.mp4" poster="video/topo-5.jpg" aria-label="Produção de doces japoneses numa fábrica" muted playsinline preload="none"></video></div>
+            <!-- falta topo-1 (restaurante): copiar uma linha acima, trocar o número e pôr mais um <i></i> nas barras -->
           </div>
           <div class="topo-barras" aria-hidden="true"><i class="on"></i><i></i><i></i><i></i></div>
           <button class="topo-pausa" type="button" aria-label="Pausar vídeos"></button>
@@ -1040,7 +1037,8 @@
   </section>
 
   <!-- COMPARE (antes/depois) -->
-  <section class="compare">
+  <!-- escondido até ter os prints atuais: tirar o style pra voltar -->
+  <section class="compare" style="display:none">
     <div class="section-label reveal" style="text-align:center;">O feed, antes e depois</div>
     <div class="section-title reveal" style="text-align:center;">O que muda quando a marca<br>aparece do tamanho que ela é.</div>
 
@@ -1319,7 +1317,7 @@
 
   <!-- SCRIPTS -->
   <script>
-    // Topo: passa os vídeos no celular, 6 s cada
+    // Topo: passa os vídeos no celular, cada um até o fim
     {
       const topo = document.querySelector('.topo');
       const itens = [...topo.querySelectorAll('.topo-item')];
@@ -1336,7 +1334,9 @@
           if (i === n) { v.currentTime = 0; if (!topo.classList.contains('pausado')) v.play().catch(() => {}); } else v.pause();
         });
         etiquetas.forEach((e, i) => e.classList.toggle('on', i === Number(itens[n].dataset.etiqueta)));
-        barras.forEach((b, i) => { b.className = i < n ? 'foi' : i === n ? 'on' : ''; });
+        barras.forEach((b, i) => { b.className = i < n ? 'foi' : i === n ? 'on' : ''; b.style.setProperty('--p', 0); });
+        const prox = itens[(n + 1) % itens.length].querySelector('video');
+        if (prox) setTimeout(() => { prox.preload = 'auto'; }, 1500); // já deixa o próximo carregando
       };
       const pausar = (sim) => {
         topo.classList.toggle('pausado', sim);
@@ -1347,8 +1347,10 @@
       botao.addEventListener('click', () => pausar(!topo.classList.contains('pausado')));
       setInterval(() => {
         if (topo.classList.contains('pausado') || document.hidden) return;
+        const v = itens[atual].querySelector('video');
         passou += 100;
-        if (passou >= 6000) mostrar((atual + 1) % itens.length);
+        if (v && v.duration) barras[atual].style.setProperty('--p', v.currentTime / v.duration);
+        if (v && v.ended || passou >= 14000) mostrar((atual + 1) % itens.length); // 14 s: internet lenta não trava
       }, 100);
       mostrar(0);
       if (matchMedia('(prefers-reduced-motion: reduce)').matches) pausar(true);
