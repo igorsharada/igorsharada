@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Igor S Harada · Links</title>
+<meta name="description" content="Direção criativa, foto, vídeo e anúncio pra marcas que merecem aparecer do tamanho que são.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0D0C0A">
+<link rel="icon" href="/favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gloock&family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0D0C0A;--card:#17140F;--hover:#1F1B15;--texto:#F5F0EB;--cinza:#A09A91;--verde:#4CAF7A;--linha:#2A251E;--h:'Gloock',Georgia,serif;--b:'Instrument Sans',system-ui,sans-serif}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--texto);font:16px/1.5 var(--b);-webkit-font-smoothing:antialiased}
+main{max-width:480px;margin:0 auto;padding-bottom:36px}
+a{color:inherit;text-decoration:none}
+a:focus-visible{outline:2px solid var(--verde);outline-offset:3px}
+.foto{display:block;width:100%;height:clamp(170px,28vh,240px);object-fit:cover;object-position:50% 0}
+.dentro{padding:0 20px}
+.nome{display:flex;justify-content:space-between;align-items:baseline;padding:14px 0 12px;border-bottom:1px solid var(--linha);font-size:14px;color:var(--cinza)}
+.nome b{font-weight:600;color:var(--texto)}
+h1{font:400 clamp(28px,8.2vw,36px)/1.1 var(--h);margin:20px 0 18px;text-wrap:balance}
+.whats{display:flex;justify-content:space-between;align-items:center;min-height:58px;padding:0 20px;background:var(--texto);color:var(--bg);font-weight:700;font-size:17px;transition:background .2s}
+.whats:hover{background:#fff}
+.destaque{display:grid;min-height:124px;grid-template-columns:104px 1fr;margin-top:12px;background:var(--card);transition:background .2s}
+.destaque:hover{background:var(--hover)}
+.destaque img{width:104px;height:0;min-height:100%;object-fit:cover;display:block}
+.destaque div{padding:15px 16px;align-self:center}
+.destaque b{display:block;font:400 20px/1.2 var(--h)}
+.destaque span{display:block;margin-top:6px;font-size:14px;line-height:1.4;color:var(--cinza)}
+.linha{display:flex;justify-content:space-between;align-items:center;min-height:56px;border-bottom:1px solid var(--linha);font-weight:600;transition:color .2s}
+.linha:hover{color:var(--verde)}
+.linha i{font-style:normal;color:var(--verde)}
+.pe{margin-top:20px;font-size:13px;color:var(--cinza)}
+@media (min-width:600px){main{padding-top:40px}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+<script src="/medidor.js" defer></script>
+</head>
+<body>
+<main>
+  <img class="foto" src="/img/igor-hero.jpg" width="960" height="636" alt="Igor S Harada gravando com a câmera na mão">
+  <div class="dentro">
+    <p class="nome"><b>Igor S Harada</b><span>Direção criativa</span></p>
+    <h1>Sua marca é melhor do que parece na internet.</h1>
+
+    <a class="whats" data-medir="links-whatsapp" href="https://wa.me/5511947933300?text=Oi%20Igor%2C%20vim%20pelo%20seu%20Instagram%20e%20quero%20conversar">Falar comigo no WhatsApp <span aria-hidden="true">→</span></a>
+
+    <!-- DESTAQUE DO MOMENTO: trocar a imagem, o título, a frase, o link e o nome no data-medir -->
+    <a class="destaque" data-medir="links-destaque-nilson" href="/#resultados">
+      <img src="/img/links-nilson.jpg" alt="">
+      <div><b>1,6 milhão de visualizações com o Nilson Diniz</b><span>Vice-campeão mundial de panettone. Veja o resultado.</span></div>
+    </a>
+    <!-- FIM DO DESTAQUE -->
+
+    <a class="linha" data-medir="links-trabalho" href="/">Ver meu trabalho <i aria-hidden="true">→</i></a>
+    <a class="linha" data-medir="links-como-trabalhar" href="/#como-trabalhar">Como trabalhar comigo <i aria-hidden="true">→</i></a>
+
+    <p class="pe">São Paulo, Atibaia e região.</p>
+  </div>
+</main>
+</body>
+</html>
