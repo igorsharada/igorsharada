@@ -8,6 +8,7 @@
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#0D0C0A">
 <link rel="icon" href="/favicon.svg">
+<link rel="canonical" href="https://igorsharada.com.br/links/">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Gloock&family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -38,6 +39,16 @@ h1{font:400 clamp(28px,8.2vw,36px)/1.1 var(--h);margin:20px 0 18px;text-wrap:bal
 @media (min-width:600px){main{padding-top:40px}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
+<script>
+// Quem chega pelo Instagram conta como campanha "bio", assim o link da bio fica curto
+{
+  const q = new URLSearchParams(location.search);
+  if (!q.has('utm_campaign') && (q.get('utm_source') === 'ig' || /instagram/i.test(document.referrer + navigator.userAgent))) {
+    q.set('utm_source', 'instagram'); q.set('utm_campaign', 'bio');
+    history.replaceState(null, '', '?' + q);
+  }
+}
+</script>
 <script src="/medidor.js" defer></script>
 </head>
 <body>
